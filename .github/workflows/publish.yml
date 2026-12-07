@@ -1,0 +1,31 @@
+name: Publish release to Hugging Face
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install datasets huggingface_hub
+      - run: python scripts/validate.py
+      - run: python scripts/build_hf.py hf_release
+      - name: Upload to Hugging Face and tag the release
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo, tag = "XAIber-lab/vislies-gallery", os.environ["TAG"]
+          api.upload_folder(folder_path="hf_release", repo_id=repo, repo_type="dataset",
+                            commit_message=f"Release {tag}", delete_patterns=["*"])
+          api.create_tag(repo, tag=tag, repo_type="dataset")
+          PY

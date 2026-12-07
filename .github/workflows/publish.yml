@@ -3,22 +3,30 @@ name: Publish release to Hugging Face
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to publish again (e.g., v1.0)"
+        required: true
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install datasets huggingface_hub
+      - run: pip install datasets huggingface_hub pillow
       - run: python scripts/validate.py
       - run: python scripts/build_hf.py hf_release
       - name: Upload to Hugging Face and tag the release
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          TAG: ${{ github.event.release.tag_name }}
         run: |
           python - <<'PY'
           import os
@@ -27,5 +35,5 @@ jobs:
           repo, tag = "XAIber-lab/vislies-gallery", os.environ["TAG"]
           api.upload_folder(folder_path="hf_release", repo_id=repo, repo_type="dataset",
                             commit_message=f"Release {tag}", delete_patterns=["*"])
-          api.create_tag(repo, tag=tag, repo_type="dataset")
+          api.create_tag(repo, tag=tag, repo_type="dataset", exist_ok=True)
           PY

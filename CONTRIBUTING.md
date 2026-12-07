@@ -33,4 +33,5 @@ To publish a release, a maintainer creates a GitHub release with a new tag follo
 Publishing it starts the workflow `.github/workflows/publish.yml`, which validates the gallery, builds the Hugging Face version with `scripts/build_hf.py`, uploads it to [XAIber-lab/vislies-gallery](https://huggingface.co/datasets/XAIber-lab/vislies-gallery), and tags it there with the same tag.
 The workflow needs a Hugging Face access token with write access to the XAIber-lab organization, saved as the repository secret `HF_TOKEN`.
 Changes merged into `main` are published only with the next release.
+If the publication fails, fix the problem on `main`, then publish the same release again from Actions → Publish release to Hugging Face → Run workflow, entering its tag.
 The Hugging Face dataset card and the files published only there are in `huggingface/`: edit them here, not on Hugging Face, since each release overwrites the Hugging Face repository.

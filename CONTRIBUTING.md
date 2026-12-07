@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions are made through pull requests.
+Contributions are made through pull requests on this GitHub repository, which is mirrored on [Hugging Face](https://huggingface.co/datasets/XAIber-lab/vislies-gallery): merged contributions are published there with the next release.
 Before opening one, run `python scripts/validate.py` (Python 3, no dependencies): the same check runs automatically on every pull request.
 
 ## Add a visualization

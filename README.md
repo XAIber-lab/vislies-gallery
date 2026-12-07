@@ -4,7 +4,12 @@ A structured version of the [VisLies](https://www.vislies.org) gallery: misleadi
 It currently contains 130 visualizations from the 2015 to 2024 editions, and it is open to contributions: new visualizations from future editions and new metadata, such as chart types or error labels from published taxonomies.
 
 The gallery content comes from vislies.org; this repository organizes it so that it can be analyzed and extended.
-It is also published on Hugging Face as [XAIber-lab/vislies-gallery](https://huggingface.co/datasets/XAIber-lab/vislies-gallery).
+
+## GitHub and Hugging Face
+
+The dataset is mirrored on Hugging Face as [XAIber-lab/vislies-gallery](https://huggingface.co/datasets/XAIber-lab/vislies-gallery).
+This GitHub repository is the main one: every release published here is uploaded automatically to Hugging Face with the same tag, so contributions merged on GitHub reach Hugging Face with the next release.
+Please open issues and pull requests here, not on Hugging Face, where any direct change is overwritten by the next release.
 
 ## Contents
 

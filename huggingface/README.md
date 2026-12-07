@@ -26,8 +26,13 @@ configs:
 A structured version of the [VisLies](https://www.vislies.org) gallery: misleading visualizations collected by the IEEE VIS community at the VisLies events since 2015.
 It currently contains 130 visualizations from the 2015 to 2024 editions.
 
-The dataset is maintained on GitHub at [github.com/XAIber-lab/vislies-gallery](https://github.com/XAIber-lab/vislies-gallery), where new visualizations and metadata can be contributed; this repository publishes its releases.
 It was built for the paper [*ThruVisLies: Assessing How Multimodal LLMs Attribute Rhetoric and Authorial Intent in Misleading Visualizations*](https://arxiv.org/abs/2604.01181), whose supplemental material is at [github.com/XAIber-lab/ThruVisLies](https://github.com/XAIber-lab/ThruVisLies).
+
+## GitHub and Hugging Face
+
+This repository mirrors [github.com/XAIber-lab/vislies-gallery](https://github.com/XAIber-lab/vislies-gallery), which is the main repository.
+Every release published on GitHub is uploaded automatically here with the same tag, so contributions merged on GitHub reach Hugging Face with the next release.
+To contribute new visualizations or metadata, or to report a problem, please open a pull request or an issue on GitHub, not here: any direct change to this repository is overwritten by the next release.
 
 ## Usage
 
